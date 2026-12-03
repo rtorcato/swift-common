@@ -1,5 +1,5 @@
 /**
- * Shared @rtorcato Docusaurus design tokens (now shipped by @rtorcato/shared-docs —
+ * Shared @rtorcato Docusaurus design tokens (shipped by @rtorcato/shared-docs —
  * written by `shared-docs init`).
  *
  * The Geist font + navy-surface design-token base every sibling docs site
@@ -8,7 +8,7 @@
  *
  *   @import "./_jt-tokens.css";
  *   :root            { --ifm-color-primary: #F38020; --jt-accent: #F38020; }
- *   [data-theme=dark]{ --ifm-color-primary: #ff9a4d; --jt-accent: #ff9a4d; }
+ *   html[data-theme=dark]{ --ifm-color-primary: #ff9a4d; --jt-accent: #ff9a4d; }
  *
  * The default accent below is Docusaurus's neutral green — meant to be replaced.
  */
@@ -35,6 +35,10 @@
 
 	/* Design tokens (surfaces/text/borders are shared; accent is per-project). */
 	--jt-accent: var(--ifm-color-primary);
+	/* Derived from --jt-accent, so overriding the accent recolours all three. */
+	--jt-accent-soft: color-mix(in srgb, var(--jt-accent) 12%, transparent);
+	--jt-accent-border: color-mix(in srgb, var(--jt-accent) 40%, transparent);
+	--jt-accent-fill: var(--jt-accent);
 	--jt-on-accent: #ffffff;
 	--jt-bg: #ffffff;
 	--jt-bg2: #f6f8fb;
@@ -46,12 +50,13 @@
 	--jt-heading: #0a0e16;
 	--jt-text: #374253;
 	--jt-muted: #5b6675;
-	--jt-faint: #8a95a5;
+	--jt-faint: #5f6b7a;
+	--jt-muted-strong: #4b5565;
 	--jt-shadow: 0 22px 50px -26px rgba(20, 28, 44, 0.3);
 }
 
 /* ---------- Dark ---------- */
-[data-theme="dark"] {
+html[data-theme="dark"] {
 	--ifm-color-primary: #25c2a0;
 
 	--ifm-background-color: #0a0e16;
@@ -74,6 +79,7 @@
 	--jt-heading: #ffffff;
 	--jt-text: #dfe5ee;
 	--jt-muted: #94a1b4;
-	--jt-faint: #647184;
+	--jt-faint: #768397;
+	--jt-muted-strong: #aab4c3;
 	--jt-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.75);
 }
