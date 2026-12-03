@@ -60,7 +60,7 @@
 }
 
 /* ---------- Dark ---------- */
-[data-theme="dark"] {
+html[data-theme="dark"] {
 	--ifm-color-primary: #ff7858;
 	--ifm-color-primary-dark: #ff5c37;
 	--ifm-color-primary-darker: #ff4f26;
@@ -128,6 +128,8 @@ body,
 .theme-doc-sidebar-container > div:first-child {
 	height: 100%;
 	overflow-y: auto;
+	/* Guard (shared-docs#197): a wide row must never add a horizontal scrollbar. */
+	overflow-x: hidden;
 	overscroll-behavior: contain;
 }
 
@@ -349,18 +351,18 @@ article table td:nth-child(2) code {
    HARDENED DARK SURFACES — force the navy palette even if a
    default loads after this file.
    ============================================================ */
-[data-theme="dark"] {
+html[data-theme="dark"] {
 	--ifm-background-color: #0a0e16;
 	--ifm-background-surface-color: #111824;
 	--ifm-navbar-background-color: #0a0e16;
 	--ifm-footer-background-color: #0b101a;
 }
-[data-theme="dark"],
-[data-theme="dark"] body,
-[data-theme="dark"] #__docusaurus,
-[data-theme="dark"] .main-wrapper,
-[data-theme="dark"] .navbar,
-[data-theme="dark"] main {
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] #__docusaurus,
+html[data-theme="dark"] .main-wrapper,
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] main {
 	background-color: #0a0e16;
 }
 html[data-theme="light"] .footer,

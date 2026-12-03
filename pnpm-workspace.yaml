@@ -5,3 +5,6 @@ packages:
 allowBuilds:
   core-js: false
   esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@rtorcato/shared-docs@1.20.0'
