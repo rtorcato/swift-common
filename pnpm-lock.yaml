@@ -49,8 +49,8 @@ importers:
         specifier: ^3.8.1
         version: 3.10.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.15))(html-minifier-terser@7.2.0)(postcss@8.5.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@rtorcato/shared-docs':
-        specifier: ^1.20.0
-        version: 1.20.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^1.21.0
+        version: 1.21.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@types/react':
         specifier: ^19.0.0
         version: 19.2.17
@@ -1656,8 +1656,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@rtorcato/shared-docs@1.20.0':
-    resolution: {integrity: sha512-4deL2m3I1oFe4Zpud7iC2K4AHQOjxU4nPceXFM6y3OJLVw+P/aDWz1qoHgUqNDLqtim7F8QKKmG0rrGt7PGRkQ==}
+  '@rtorcato/shared-docs@1.21.0':
+    resolution: {integrity: sha512-oFX2T05PT6EX96oV77q8OvhENbBR21hFmRfPASaiShxttyU/h4BBZCvMft1j43RBG1/N0fKOqlppR1YWWsvmiA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -8255,7 +8255,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@rtorcato/shared-docs@1.20.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@rtorcato/shared-docs@1.21.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     optionalDependencies:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)

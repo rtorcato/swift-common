@@ -7,4 +7,4 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAgeExclude:
-  - '@rtorcato/shared-docs@1.20.0'
+  - '@rtorcato/shared-docs@1.20.0 || 1.21.0'
