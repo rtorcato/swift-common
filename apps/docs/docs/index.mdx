@@ -1,0 +1,73 @@
+---
+title: swift-common
+description: Cross-platform Swift utilities for Apple platforms — Core (pure Foundation) and UI (SwiftUI) products from a single SwiftPM package.
+sidebar_position: 0
+---
+
+import SitePills from '@site/src/components/SitePills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
+
+# swift-common
+
+A reusable foundation library for Apple platforms — the Swift counterpart to
+[`@rtorcato/js-common`](https://github.com/rtorcato/js-common) and
+[`@rtorcato/browser-common`](https://github.com/rtorcato/browser-common). Built on
+Foundation and SwiftUI; designed to be added to any iOS / macOS / tvOS / watchOS
+app as a SwiftPM dependency.
+
+<SitePills />
+
+<FeatureGrid>
+  <FeatureCard icon="package" title="MatrixSwiftBaseCore">
+    Pure Foundation utilities. No `import SwiftUI` / `import UIKit` / `import AppKit`, so it is safe to depend on from anywhere, including command-line tools and server-side Swift.
+  </FeatureCard>
+  <FeatureCard icon="layers" title="MatrixSwiftBaseUI">
+    SwiftUI components and SwiftUI-coupled helpers. Depends on Core.
+  </FeatureCard>
+  <FeatureCard icon="shield" title="Pay for what you use">
+    A consumer depending on just `MatrixSwiftBaseCore` never compiles or links any UI code. Product isolation gives the effect of a separate repo without the operational tax.
+  </FeatureCard>
+  <FeatureCard icon="globe" title="Every Apple platform">
+    iOS 16+, macOS 13+, tvOS 16+ and watchOS 9+ from a single SwiftPM package.
+  </FeatureCard>
+</FeatureGrid>
+
+## Quick example
+
+```swift title="Core.swift"
+import MatrixSwiftBaseCore
+
+// Helpers
+let value = MathHelper.clamp(150, min: 0, max: 100)             // 100
+try await SleepHelper.milliseconds(250)
+let random = RandomHelper.string(length: 16)
+
+// Extensions
+let chunks = [1, 2, 3, 4, 5].chunked(into: 2)                   // [[1,2],[3,4],[5]]
+let safe = ["a", "b"][safe: 5]                                  // nil
+```
+
+```swift title="ContentView.swift"
+import MatrixSwiftBaseUI
+
+struct ContentView: View {
+    @StateObject var theme = SystemThemeManager()
+    var body: some View {
+        CardContainer {
+            Text("Hello, swift-common")
+        }
+    }
+}
+```
+
+<NextSteps
+  items={[
+    { to: '/docs/guides/scope', title: 'Scope', description: 'What this library covers, and what it leaves to SwifterSwift, Alamofire, Kingfisher and friends.', icon: 'search' },
+    { to: '/docs/guides/installation', title: 'Installation', description: 'The SwiftPM Package.swift snippet and the Xcode add-package flow.', icon: 'terminal' },
+    { to: '/docs/guides/conventions', title: 'Conventions', description: 'Target placement rules, file naming and platform guards.', icon: 'check' },
+    { to: '/docs/guides/platforms', title: 'Platform support', description: 'The iOS 16+ / macOS 13+ / tvOS 16+ / watchOS 9+ matrix.', icon: 'globe' },
+    { to: '/docs/api/core', title: 'Core API', description: 'Helpers, Extensions, Networking, Managers, Models.', icon: 'code' },
+    { to: '/docs/api/ui', title: 'UI API', description: 'Components, Modifiers, Shapes, Styles, Views, UI Helpers and Managers.', icon: 'layers' },
+  ]}
+/>

@@ -1,6 +1,13 @@
 import type * as Preset from '@docusaurus/preset-classic'
+import { readFileSync } from 'node:fs'
 import type { Config } from '@docusaurus/types'
-import { footerCopyright, GITHUB_PROFILE, projectFamilyItems } from '@rtorcato/shared-docs'
+import {
+	footerAbout,
+	footerCopyright,
+	GITHUB_PROFILE,
+	projectFamilyItems,
+	versionChip,
+} from '@rtorcato/shared-docs'
 import { themes as prismThemes } from 'prism-react-renderer'
 
 // The @rtorcato family, from the shared single source of truth
@@ -8,17 +15,33 @@ import { themes as prismThemes } from 'prism-react-renderer'
 // footer, so a change to the family list lands on every site's next build.
 const PROJECT_FAMILY = projectFamilyItems()
 
+// The released version (Changesets bumps the root package.json alongside the
+// git tag), for the navbar chip and the intro's meta pills.
+const { version: PACKAGE_VERSION } = JSON.parse(
+	readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
+) as { version: string }
+
+// The html-valued helpers (version chip, footer about) bypass Docusaurus's link
+// rewriting, so they need the base URL spelled out.
+const BASE_URL = '/swift-common/'
+
+const TAGLINE =
+	'Cross-platform Swift utilities for Apple platforms — Foundation Core + SwiftUI UI, from a single SwiftPM package.'
+
 const config: Config = {
 	title: 'swift-common',
-	tagline:
-		'Cross-platform Swift utilities for Apple platforms — Foundation Core + SwiftUI UI, from a single SwiftPM package.',
+	tagline: TAGLINE,
 	favicon: 'img/favicon.svg',
 
 	url: 'https://docs.torcato.dev',
-	baseUrl: '/swift-common/',
+	baseUrl: BASE_URL,
 
 	organizationName: 'rtorcato',
 	projectName: 'swift-common',
+
+	customFields: {
+		version: PACKAGE_VERSION,
+	},
 
 	onBrokenLinks: 'warn',
 
@@ -64,6 +87,7 @@ const config: Config = {
 					sidebarPath: './sidebars.ts',
 					// Marketing landing (src/pages/index.tsx) owns '/'; docs are at '/docs'.
 					routeBasePath: '/docs',
+					showLastUpdateTime: true,
 					editUrl: 'https://github.com/rtorcato/swift-common/edit/main/apps/docs/',
 				},
 				blog: false,
@@ -116,6 +140,11 @@ const config: Config = {
 					items: [{ label: 'All on GitHub →', href: GITHUB_PROFILE }, ...PROJECT_FAMILY],
 				},
 				{
+					type: 'html',
+					position: 'right',
+					value: versionChip(PACKAGE_VERSION, `${BASE_URL}docs/changelog`),
+				},
+				{
 					href: 'https://github.com/rtorcato/swift-common',
 					label: 'GitHub',
 					position: 'right',
@@ -125,6 +154,18 @@ const config: Config = {
 		footer: {
 			style: 'dark',
 			links: [
+				{
+					className: 'jt-footer-about',
+					items: [
+						{
+							html: footerAbout({
+								name: 'swift-common',
+								description: TAGLINE,
+								logo: `${BASE_URL}img/logo-dark.svg`,
+							}),
+						},
+					],
+				},
 				{
 					title: 'Documentation',
 					items: [
@@ -140,21 +181,17 @@ const config: Config = {
 						{ label: 'GitHub', href: 'https://github.com/rtorcato/swift-common' },
 						{ label: 'Issues', href: 'https://github.com/rtorcato/swift-common/issues' },
 						{ label: 'Changelog', to: '/docs/changelog' },
+						{ label: '@rtorcato', href: GITHUB_PROFILE },
+						{
+							label: 'License (Apache-2.0)',
+							href: 'https://github.com/rtorcato/swift-common/blob/main/LICENSE',
+						},
 					],
 				},
 				{
 					title: 'Projects',
+					className: 'jt-footer-projects',
 					items: PROJECT_FAMILY,
-				},
-				{
-					title: 'Community',
-					items: [
-						{ label: '@rtorcato', href: GITHUB_PROFILE },
-						{
-							label: 'License',
-							href: 'https://github.com/rtorcato/swift-common/blob/main/LICENSE',
-						},
-					],
 				},
 			],
 			copyright: footerCopyright(),

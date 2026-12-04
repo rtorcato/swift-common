@@ -1,0 +1,526 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: overriding Infima's own specificity */
+/* biome-ignore-all lint/style/noDescendingSpecificity: component overrides are grouped by component */
+/**
+ * Shared @rtorcato Docusaurus component theme (shipped by @rtorcato/shared-docs —
+ * written by `shared-docs init`).
+ *
+ * The accent-agnostic component-override sheet every sibling docs site shares:
+ * navbar, doc cards, sidebar, TOC, pagination, footer, code blocks, markdown
+ * tables, buttons, and the hardened navy dark surfaces. Every rule references
+ * the `--jt-*` / `--ifm-*` tokens from `_jt-tokens.css` (see
+ * `copy docusaurus-theme-tokens`) — it defines NO accent colours.
+ *
+ * Usage in your `src/css/custom.css`:
+ *
+ *   @import "./_jt-tokens.css";   // shared design tokens
+ *   @import "./theme.css";        // this file — shared component styling
+ *   :root            { --ifm-color-primary: #YOURHEX; --jt-accent: #YOURHEX; ... }
+ *   html[data-theme=dark]{ --ifm-color-primary: #YOURHEX; --jt-accent: #YOURHEX; ... }
+ *   ::selection      { background: rgba(R, G, B, 0.24); }  // accent — keep local
+ *
+ * The single-flat mobile drawer (the `.navbar-sidebar__items` transform lock +
+ * the repo-namespaced `.xx-mobile-menu` rules) is NOT here — it ships with the
+ * Navbar/MobileSidebar swizzle files, since its class prefix is per-repo.
+ */
+
+/* ---------- Navbar ---------- */
+.navbar {
+	border-bottom: 1px solid var(--jt-border);
+	box-shadow: none;
+}
+.navbar__link--active {
+	color: var(--jt-heading);
+}
+
+/* Configuration Reference / index cards (generated-index). Match the clean
+   "install box" look — near-page-bg fill + thin border instead of infima's dull
+   surface fill — with an accent-border hover. Full description (no one-line
+   `text--truncate` clamp) and equal card heights per row. */
+.theme-doc-card-container {
+	height: 100%;
+	background: var(--jt-code-bg);
+	border: 1px solid var(--jt-border);
+	border-radius: 14px;
+	box-shadow: none;
+	transition:
+		border-color 0.15s ease,
+		background 0.15s ease,
+		transform 0.15s ease;
+}
+.theme-doc-card-container:hover {
+	background: var(--jt-surface2);
+	border-color: var(--jt-accent-border);
+	transform: translateY(-2px);
+}
+.theme-doc-card-description.text--truncate {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: unset;
+}
+
+/* ---------- Backgrounds ---------- */
+html,
+body,
+#__docusaurus,
+.main-wrapper {
+	background: var(--ifm-background-color);
+}
+/* Sidebar container: match page background, clean 1px right border, and
+   ensure a long sidebar list scrolls without clipping the page footer. The
+   sticky positioning + bounded height come from Infima defaults; the explicit
+   overflow rule here defends against any inner container with overflow: hidden. */
+.theme-doc-sidebar-container {
+	background: var(--ifm-background-color) !important;
+	border-right: 1px solid var(--jt-border) !important;
+}
+.theme-doc-sidebar-container > div,
+.theme-doc-sidebar-container nav,
+.theme-doc-sidebar-menu,
+.menu,
+.menu__list {
+	background: var(--ifm-background-color);
+}
+/* The sticky inner wrapper that holds the scrollable menu list. */
+.theme-doc-sidebar-container > div:first-child {
+	height: 100%;
+	overflow-y: auto;
+	/* Guard: a wide custom row must never add a horizontal scrollbar. The
+	   .menu's 12px side padding keeps focus rings inside the clipped box. */
+	overflow-x: hidden;
+	overscroll-behavior: contain;
+}
+
+/* ---------- Sidebar ---------- */
+.menu {
+	font-size: 14px;
+	background: transparent;
+	padding: 16px 12px;
+}
+.menu__list .menu__list {
+	padding-left: 8px;
+}
+/* Opt-in section header: set `className: 'jt-sidebar-section'` on a top-level
+   category in sidebars.ts. Non-collapsible label, hairline divider above
+   (none on the first section), flat child links. No effect until a site adds it. */
+.menu__list-item.jt-sidebar-section {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--jt-border);
+}
+.menu__list-item.jt-sidebar-section:first-child {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+.jt-sidebar-section > .menu__list-item-collapsible {
+	pointer-events: none;
+	cursor: default;
+}
+.jt-sidebar-section > .menu__list-item-collapsible:hover {
+	background: transparent;
+}
+.jt-sidebar-section > .menu__list-item-collapsible .menu__link {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: var(--jt-muted);
+	background: transparent;
+}
+.jt-sidebar-section > .menu__list-item-collapsible .menu__caret {
+	display: none;
+}
+.jt-sidebar-section > .menu__list {
+	padding-left: 0;
+	display: block;
+	height: auto;
+	overflow: visible;
+}
+
+.menu__link {
+	border-radius: 8px;
+	color: var(--jt-muted);
+	line-height: 1.4;
+}
+.menu__link:hover {
+	background: var(--jt-surface2);
+	color: var(--jt-heading);
+}
+/* Active link: accent text, soft fill and a 2px accent bar on the left edge
+   (DESIGN.md "Docs page" §6). Every site's light accent misses 4.5:1 on the
+   soft fill, so light mode uses --jt-heading for the text; the bar keeps the
+   accent. */
+.menu__link--active:not(.menu__link--sublist) {
+	color: var(--jt-accent);
+	background: var(--jt-accent-soft);
+	box-shadow: inset 2px 0 0 var(--jt-accent);
+	font-weight: 600;
+}
+[data-theme="light"] .menu__link--active:not(.menu__link--sublist) {
+	color: var(--jt-heading);
+}
+.menu__list-item-collapsible .menu__link {
+	font-weight: 600;
+	color: var(--jt-heading);
+	background: transparent;
+}
+.menu__list-item-collapsible .menu__link--active {
+	color: var(--jt-accent);
+	background: transparent;
+}
+.menu__list-item-collapsible:hover {
+	background: var(--jt-surface2);
+	border-radius: 8px;
+}
+.menu__caret:hover {
+	background: transparent;
+}
+
+/* ---------- Table of contents ---------- */
+.table-of-contents__link--active {
+	color: var(--jt-accent);
+	font-weight: 600;
+}
+.table-of-contents .table-of-contents__link:hover {
+	color: var(--jt-heading);
+}
+
+/* ---------- Pagination ---------- */
+.pagination-nav__link {
+	border: 1px solid var(--jt-border);
+	border-radius: 8px;
+	background: var(--jt-surface);
+}
+.pagination-nav__link:hover {
+	border-color: var(--jt-accent-border);
+	background: var(--jt-surface2);
+}
+
+/* ---------- Footer ---------- */
+.footer,
+.footer--dark {
+	--ifm-footer-background-color: var(--jt-bg2);
+	--ifm-footer-color: var(--jt-text);
+	--ifm-footer-link-color: var(--jt-text);
+	--ifm-footer-title-color: var(--jt-faint);
+	border-top: 1px solid var(--jt-border);
+}
+.footer__title {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--jt-faint);
+}
+.footer__link-item {
+	color: var(--jt-text);
+}
+.footer__link-item:hover {
+	color: var(--jt-accent);
+	text-decoration: none;
+}
+.footer__copyright {
+	color: var(--jt-faint);
+	font-size: 13px;
+	text-align: left;
+}
+.footer__col {
+	font-size: 14px;
+}
+/* Hide the external-link "↗" SVG Docusaurus auto-appends to footer href links —
+   the design uses clean text labels only. The class is CSS-module hashed
+   (iconExternalLink_<hash>), so we target by attribute prefix. */
+.footer__link-item svg,
+.footer__link-item [class*="iconExternalLink"] {
+	display: none;
+}
+/* About block: the first column, built with footerAbout() and given
+   `className: 'jt-footer-about'`. Mark, package name, one-line description. */
+.footer__col.jt-footer-about {
+	flex: 1.6 1 0;
+}
+.jt-footer-about__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+.jt-footer-about__name {
+	font-weight: 700;
+	font-size: 15px;
+	color: var(--jt-heading);
+}
+.jt-footer-about__desc {
+	margin: 0;
+	max-width: 32ch;
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--jt-muted);
+}
+/* Projects column (`className: 'jt-footer-projects'`): the sibling list in two columns. */
+.footer__col.jt-footer-projects {
+	flex: 1.4 1 0;
+}
+.jt-footer-projects .footer__items {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 20px;
+}
+
+/* ---------- Code ----------
+   Every surface and text colour here comes from the theme tokens, which already
+   flip between light and dark — the values that used to be hardcoded (#0c111b,
+   #dfe5ee, #94a1b4) were simply the dark side of tokens that existed all along.
+
+   This pairs with `prism.theme: vsLight` / `prism.darkTheme: vsDark` in
+   docusaurus.config.ts. The two must move together (#324): vsDark tokens on a
+   light surface are pale and unreadable, which is why the background was pinned
+   dark in both modes in the first place. If a fenced block still renders dark in
+   light mode, that config is the thing to check. */
+code {
+	background: var(--jt-code-bg);
+	border: 1px solid var(--jt-border);
+	border-radius: 4px;
+	padding: 1px 6px;
+	font-size: var(--ifm-code-font-size);
+	font-family: var(--ifm-font-family-monospace);
+}
+.theme-code-block,
+div[class*="codeBlockContainer"],
+pre[class*="language-"] {
+	border: 1px solid var(--jt-border);
+	border-radius: 12px;
+	/* !important beats the inline background the Prism theme sets on the <pre>. */
+	background: var(--jt-code-bg) !important;
+}
+.theme-code-block code,
+pre[class*="language-"] code {
+	background: transparent !important;
+	border: none !important;
+	/* Base colour for anything Prism does not tokenise. */
+	color: var(--jt-text);
+}
+div[class*="codeBlockTitle"] {
+	background: var(--jt-surface2) !important;
+	color: var(--jt-muted) !important;
+	border-bottom: 1px solid var(--jt-border);
+}
+/* In dark the title sits a shade *below* the block; in light there is no token
+   darker than --jt-code-bg, so the bottom border does the separating instead. */
+[data-theme="dark"] div[class*="codeBlockTitle"] {
+	background: var(--jt-bg) !important;
+}
+[data-theme="light"] .theme-code-block,
+[data-theme="light"] div[class*="codeBlockContainer"],
+[data-theme="light"] pre[class*="language-"] {
+	border-color: var(--jt-border2);
+	box-shadow: 0 8px 24px -18px rgba(12, 18, 28, 0.5);
+}
+
+/* Line numbers (`showLineNumbers`) at 55% of muted, and highlighted lines
+   (`{1,3}` / `// highlight-next-line`) on the soft accent with a 2px accent
+   bar (DESIGN.md "Docs page" §4). */
+[class*="codeLineNumber"] {
+	color: color-mix(in srgb, var(--jt-muted) 55%, transparent) !important;
+	opacity: 1 !important;
+	/* Infima paints the sticky gutter with the Prism theme's own background. */
+	background: var(--jt-code-bg) !important;
+}
+.theme-code-block-highlighted-line {
+	--docusaurus-highlighted-code-line-bg: var(--jt-accent-soft);
+	background-color: var(--jt-accent-soft);
+	box-shadow: inset 2px 0 0 var(--jt-accent);
+}
+
+/* ---------- Admonitions ----------
+   :::info and :::note take the site accent instead of Infima's blue/grey;
+   :::tip, :::warning and :::danger keep their hues. All share the shape:
+   1px edge all round, 12px radius, no thick left border (DESIGN.md "Docs
+   page" §3). Body text stays --jt-text; links follow the accent-on-soft rule. */
+.theme-admonition {
+	border: 1px solid var(--ifm-alert-border-color);
+	border-radius: 12px;
+	box-shadow: none;
+}
+.theme-admonition-info,
+.theme-admonition-note {
+	--ifm-alert-background-color: var(--jt-accent-soft);
+	--ifm-alert-background-color-highlight: var(--jt-accent-soft);
+	--ifm-alert-border-color: var(--jt-accent-border);
+	--ifm-alert-foreground-color: var(--jt-text);
+	background-color: var(--jt-accent-soft);
+	color: var(--jt-text);
+}
+.theme-admonition-info [class*="admonitionHeading"],
+.theme-admonition-note [class*="admonitionHeading"] {
+	color: var(--jt-heading);
+}
+.theme-admonition-info [class*="admonitionIcon"] svg,
+.theme-admonition-note [class*="admonitionIcon"] svg {
+	fill: var(--jt-accent);
+}
+.theme-admonition-info a,
+.theme-admonition-note a {
+	color: var(--jt-accent);
+	text-decoration-color: var(--jt-accent-border);
+}
+[data-theme="light"] .theme-admonition-info a,
+[data-theme="light"] .theme-admonition-note a {
+	color: var(--jt-heading);
+	text-decoration-color: var(--jt-accent);
+}
+
+/* ---------- Markdown tables ----------
+   Rounded container, horizontal row dividers only (no heavy cell gridlines). */
+.markdown table,
+.theme-doc-markdown table,
+article table {
+	display: table;
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	margin: 22px 0;
+	border: 1px solid var(--jt-border);
+	border-radius: 12px;
+	overflow: hidden;
+	font-size: 14px;
+}
+.markdown table thead,
+article table thead {
+	background: var(--jt-bg2);
+}
+.markdown table thead tr,
+article table thead tr {
+	border: none;
+	background: transparent;
+}
+.markdown table th,
+article table th {
+	text-align: left;
+	font-weight: 700;
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--jt-faint);
+	border: none;
+	border-bottom: 1px solid var(--jt-border);
+	padding: 14px 18px;
+}
+.markdown table tbody tr,
+article table tbody tr {
+	background: transparent !important;
+	border: none;
+}
+.markdown table td,
+article table td {
+	border: none;
+	border-bottom: 1px solid var(--jt-border);
+	padding: 13px 18px;
+	vertical-align: middle;
+	color: var(--jt-text);
+}
+.markdown table tbody tr:last-child td,
+article table tbody tr:last-child td {
+	border-bottom: none;
+}
+.markdown table td:first-child,
+article table td:first-child {
+	font-weight: 600;
+	color: var(--jt-heading);
+	white-space: nowrap;
+}
+.markdown table td code,
+.markdown table th code,
+article table td code {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	font-size: 13px;
+}
+.markdown table td:nth-child(2) code,
+article table td:nth-child(2) code {
+	color: var(--jt-accent);
+}
+.markdown table td:nth-child(3),
+article table td:nth-child(3) {
+	color: var(--jt-muted);
+	line-height: 1.9;
+}
+.markdown table td:nth-child(3) code,
+article table td:nth-child(3) code {
+	color: var(--jt-muted);
+}
+
+/* ---------- Buttons ---------- */
+.button--primary {
+	background: var(--jt-accent-fill);
+	border-color: var(--jt-accent-fill);
+	color: var(--jt-on-accent);
+	font-weight: 700;
+}
+.button--primary:hover {
+	background: var(--ifm-color-primary-light);
+	border-color: var(--ifm-color-primary-light);
+	color: var(--jt-on-accent);
+}
+.button.button--secondary {
+	background: transparent;
+	border-color: var(--jt-border2);
+	color: var(--jt-heading);
+}
+
+/* ============================================================
+   HARDENED DARK SURFACES
+   Infima's dark defaults are grey (#1b1b1d) and the footer is
+   slate. These explicit overrides force the navy palette even
+   if a default loads after this file.
+   ============================================================ */
+html[data-theme="dark"] {
+	--ifm-background-color: #0a0e16;
+	--ifm-background-surface-color: #111824;
+	--ifm-navbar-background-color: #0a0e16;
+	--ifm-footer-background-color: #0b101a;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] #__docusaurus,
+html[data-theme="dark"] .main-wrapper,
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] main {
+	background-color: #0a0e16;
+}
+/* Footer follows the theme: soft grey panel in light mode, page-matching navy
+   in dark mode. Selectors are theme-scoped so the config's `style: 'dark'`
+   (which adds .footer--dark in BOTH modes) can't drag the light-mode footer
+   into a dark slate. */
+html[data-theme="light"] .footer,
+html[data-theme="light"] .footer--dark {
+	background-color: var(--jt-bg2) !important;
+	border-top: 1px solid var(--jt-border);
+}
+html[data-theme="light"] .footer__link-item {
+	color: var(--jt-text) !important;
+}
+html[data-theme="light"] .footer__title {
+	color: var(--jt-faint) !important;
+}
+html[data-theme="light"] .footer__copyright {
+	color: var(--jt-faint) !important;
+}
+html[data-theme="dark"] .footer,
+html[data-theme="dark"] .footer--dark {
+	background-color: #0a0e16 !important;
+	border-top: 1px solid var(--jt-border);
+}
+html[data-theme="dark"] .footer__link-item {
+	color: var(--jt-text) !important;
+}
+html[data-theme="dark"] .footer__title {
+	color: var(--jt-faint) !important;
+}
+html[data-theme="dark"] .footer__copyright {
+	color: var(--jt-faint) !important;
+}
+.footer__link-item:hover {
+	color: var(--jt-accent) !important;
+}
